@@ -1,8 +1,4 @@
-# Metodologie_RPG
-di senigagliesi Lorenzo
-
-matricola:122755
-## 1) Introduzione
+# 1) Introduzione
 Il gioco RPG sviluppato prende ispirazione dal videogioco mobile Lapse. La storia è incentrata su un uomo che si risveglia 
 nel proprio ufficio: è il direttore di un ospedale, ma qualcosa sembra non andare per il verso giusto.
 
@@ -28,7 +24,7 @@ Per la gestione dei file JSON ho utilizzato la libreria Gson, che semplifica not
 e deserializzazione dei dati. Grazie a questa libreria, la gestione della persistenza risulta più semplice ed efficiente,
 poiché la lettura e la scrittura di file JSON possono essere effettuate con poche istruzioni.
 
-## 3) Responsabilità e Classi sviluppate
+# 3) Responsabilità e Classi sviluppate
 Ho diviso le classi in tre tipologie principali in modo da renderlo più facilmente estendendibilee coprensibile ad altri:
 
 ## 3.1) Model
@@ -89,8 +85,8 @@ Visualizza le statistiche finali ottenute durante la partita e il numero totale 
 ### 3.3.5) SeminterratoController
 Questa classe gestisce la schermata del seminterrato. I testi vengono mostrati attraverso un'animazione simile a quella utilizzata nella schermata introduttiva. In base agli oggetti ottenuti dal giocatore durante la partita, il controller seleziona la sequenza narrativa appropriata e al termine riporta l'utente alla schermata principale dell'ospedale.
 
-## 5) Dati e persistenza
+# 5) Dati e persistenza
 Per la persistenza dei dati è stato adottato il formato JSON, supportato dall’utilizzo della libreria GSON. Tale scelta permette una gestione dei file efficiente, sicura e flessibile, facilitando le operazioni di lettura, scrittura e aggiornamento delle informazioni relative a utenti, famiglie e movimenti finanziari.
 Un vantaggio significativo è la flessibilità nella persistenza dei dati implementata . La struttura utilizzata infatti nei file JSON può infatti essere adattata e implementata anche con altri metodi di archiviazione, come database SQL, rendendo il sistema facilmente scalabile e aggiornabile.
 
-## 6) Strumenti AI
+# 6) Strumenti AI
