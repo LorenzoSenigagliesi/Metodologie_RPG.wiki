@@ -29,13 +29,17 @@ e deserializzazione dei dati. Grazie a questa libreria, la gestione della persis
 poiché la lettura e la scrittura di file JSON possono essere effettuate con poche istruzioni.
 
 ## 3) Responsabilità
-Ho diviso le classi in tre gruppi principali in modo da renderlo più facilmente estendendibilee coprensibile ad altri:
+Ho diviso le classi in tre tipologie principali in modo da renderlo più facilmente estendendibilee coprensibile ad altri:
 ## 3.1) Model
 In questo modulo sono incluse tutte le classi che rappresentano il modello dei dati
 dell'applicazione (un esempio sono Ospedale, Scelte, Testi). Queste classi vengono serializzate e deserializzate
 in formato JSON per la persistenza dei dati.
+
+## 3.2) Controller
+I controller hanno il compito di gestire le interazioni dell'utente con l'interfaccia grafica. Ricevono gli input provenienti dagli FXML, delegano le operazioni alle classi di tipo Gestione che contengono la logica applicativa. Ogni Fxml quando viene caricato instanzierà una propria classe controller
+
 ## 3.2) Gestione
-Nella gestione troviamo tutte le classi u
+Ogni classe di gestione è stata progettata con una responsabilità specifica e ben definita. Alcune si occupano della gestione dei file JSON e della persistenza dei dati, altre del caricamento delle scene grafiche, mentre altre ancora implementano la logica di gioco. Questa suddivisione consente di mantenere il codice più ordinato, comprensibile e facilmente estendibile.
 
 ## 4) Classi e interfaccie sviluppate
 
