@@ -30,35 +30,67 @@ poiché la lettura e la scrittura di file JSON possono essere effettuate con poc
 
 ## 3) Responsabilità e Classi sviluppate
 Ho diviso le classi in tre tipologie principali in modo da renderlo più facilmente estendendibilee coprensibile ad altri:
+
 ## 3.1) Model
 In questo modulo sono incluse tutte le classi che rappresentano il modello dei dati
 dell'applicazione (un esempio sono Ospedale, Scelte, Testi). Queste classi vengono serializzate e deserializzate
 in formato JSON per la persistenza dei dati.
 
-## 3.2.1) Controller
-I controller hanno il compito di gestire le interazioni dell'utente con l'interfaccia grafica. Ricevono gli input provenienti dagli FXML, delegano le operazioni alle classi di tipo Gestione che contengono la logica applicativa. Ogni Fxml quando viene caricato instanzierà una propria classe controller
+### 3.1.1) Ospedale
+Questa classe rappresenta lo stato corrente della partita. Contiene tutte le informazioni principali relative alla gestione dell'ospedale. Inoltre, memorizza il numero di decisioni effettuate dal giocatore e il possesso di eventuali oggetti necessari all'avanzamento della trama come la chiave del seminterrato.
 
-## 3.2.2) Gestione 
+### 3.1.2) Eventi
+La classe rappresenta un singolo evento di gioco. Ogni evento è identificato da un codice univoco, contiene un testo descrittivo e appartiene a uno specifico reparto dell'ospedale.
+
+### 3.1.3) Scelte
+Questa classe rappresenta una delle possibili decisioni associate a un evento. Ogni scelta contiene il testo visualizzato dal giocatore e gli effetti che essa produce sui parametri dell'ospedale.
+
+### 3.1.4) Testi
+La classe viene utilizzata per rappresentare i contenuti narrativi del gioco. Ogni elemento contiene un identificativo e una categoria che ne determina il contesto di utilizzo all'interno della storia.
+
+### 3.1.5) TypeReparto
+Enumerazione che definisce i diversi reparti dell'ospedale presenti nel gioco. Viene utilizzata per classificare gli eventi e consentire la navigazione tra le varie aree disponibili. Include inoltre una categoria "Special" utilizzata per gli eventi legati alla trama.
+
+### 3.1.6) TypeTesto
+Enumerazione che identifica le diverse categorie di testo narrativo presenti nel gioco. Viene utilizzata per distinguere le sequenze testuali mostrate nei vari momenti della partita, come l'introduzione, il respawn e gli eventi legati al seminterrato.
+
+## 3.2) Gestione 
 Ogni classe di gestione è stata progettata con una responsabilità specifica e ben definita. Alcune si occupano della gestione dei file JSON e della persistenza dei dati, altre del caricamento delle scene grafiche, mentre altre ancora implementano la logica di gioco. Questa suddivisione consente di mantenere il codice più ordinato, comprensibile e facilmente estendibile.
 
-### 3.2.3) Gestione GameBoard
+### 3.2.1) Gestione GameBoard
 Questa classe si occupa della gestione della schermata principale di gioco e della logica associata agli eventi. Gli eventi vengono caricati dal file Eventi.json e filtrati in base al reparto selezionato, le scelte disponibili vengono recuperate dal file Scelte.json in funzione dell'evento corrente.
 
 Viene utilizzata per selezionare casualmente un evento tra quelli disponibili. Dopo un determinato numero di scelte effettuate dal giocatore, vengono attivati gli eventi speciali che permettono l'avanzamento della trama. La classe gestisce anche il caricamento della schermata di gioco e la comunicazione con il relativo controller.
 
-### 3.2.4) Gestione GameOver
+### 3.2.2) Gestione GameOver
 Questa classe ha il compito di gestire la schermata di fine partita. Si occupa esclusivamente del caricamento dell'interfaccia grafica dedicata al Game Over e dell'inizializzazione del relativo controller.
 
-### 3.2.5) Gestione Seminterrato
+### 3.2.3) Gestione Seminterrato
 La classe gestisce l'accesso e il caricamento della schermata del seminterrato. In base allo stato dell'ospedale e agli oggetti ottenuti dal giocatore durante la partita, determina quali informazioni e testi devono essere mostrati all'interno dell'interfaccia.
 
-### 3.2.6) Gestione Testi
+### 3.2.4) Gestione Testi
 Questa classe si occupa della gestione dei contenuti narrativi del gioco. I testi vengono caricati dal file Testi.json e filtrati in base alla tipologia richiesta. Tali contenuti vengono successivamente utilizzati dai controller per mostrare le diverse sequenze narrative presenti durante la partita. 
 
+## 3.3) Controller
+I controller hanno il compito di gestire le interazioni dell'utente con l'interfaccia grafica. Ricevono gli input provenienti dagli FXML, delegano le operazioni alle classi di tipo Gestione che contengono la logica applicativa. Ogni Fxml quando viene caricato instanzierà una propria classe controller
+
+### 3.3.1) IntroController
+Questa classe gestisce la schermata introduttiva del gioco. Si occupa di caricare e visualizzare i testi narrativi iniziali oppure quelli relativi al Respawn, in base allo stato della partita. I testi vengono mostrati tramite un'animazione che visualizza progressivamente i caratteri. Al termine della sequenza narrativa, il controller avvia il caricamento della schermata principale dell'ospedale.
+
+### 3.3.2) PiantinaController
+Il controller gestisce la schermata della piantina dell'ospedale. Mostra al giocatore le statistiche principali della struttura, tra cui fiducia dei pazienti, budget, morale del personale e qualità delle cure. Inoltre, permette di accedere ai diversi reparti dell'ospedale e all'area del seminterrato.
+
+### 3.3.3) GameBoardController
+Questa classe ha il compito di visualizzare gli eventi disponibili e le relative scelte che il giocatore può effettuare. In seguito a una decisione, aggiorna le statistiche dell'ospedale a ogni scelta. Il controller verifica inoltre , qualora una caratteristica raggiunga un valore non valido, avvia la schermata di game over.
+
+### 3.3.4) GameOverController
+Visualizza le statistiche finali ottenute durante la partita e il numero totale di decisioni effettuate. Consente inoltre di avviare una nuova partita ripristinando le statistiche dell'ospedale.
+
+### 3.3.5) SeminterratoController
+Questa classe gestisce la schermata del seminterrato. I testi vengono mostrati attraverso un'animazione simile a quella utilizzata nella schermata introduttiva. In base agli oggetti ottenuti dal giocatore durante la partita, il controller seleziona la sequenza narrativa appropriata e al termine riporta l'utente alla schermata principale dell'ospedale.
+
 ## 5) Dati e persistenza
-Per la persistenza dei dati è stato adottato il formato JSON, supportato dall’utilizzo della libreria
-GSON. Tale scelta permette una gestione dei file efficiente, sicura e flessibile, facilitando le operazioni
-di lettura, scrittura e aggiornamento delle informazioni relative a utenti, famiglie e movimenti
-finanziari.
+Per la persistenza dei dati è stato adottato il formato JSON, supportato dall’utilizzo della libreria GSON. Tale scelta permette una gestione dei file efficiente, sicura e flessibile, facilitando le operazioni di lettura, scrittura e aggiornamento delle informazioni relative a utenti, famiglie e movimenti finanziari.
+Un vantaggio significativo è la flessibilità nella persistenza dei dati implementata . La struttura utilizzata infatti nei file JSON può infatti essere adattata e implementata anche con altri metodi di archiviazione, come database SQL, rendendo il sistema facilmente scalabile e aggiornabile.
 
 ## 6) Strumenti AI
