@@ -25,7 +25,9 @@ e deserializzazione dei dati. Grazie a questa libreria, la gestione della persis
 poiché la lettura e la scrittura di file JSON possono essere effettuate con poche istruzioni.
 
 # 3) Responsabilità e Classi sviluppate
-Ho diviso le classi in tre tipologie principali in modo da renderlo più facilmente estendendibilee coprensibile ad altri:
+Ho diviso le classi in tre gruppi principali in modo da renderlo più facilmente estendendibilee coprensibile ad altri.
+Questa organizzazione segue il pattern MVC (Model-View-Controller), consentendo di mantenere separata la logica di 
+presentazione dalla logica di gestione dei dati e delle funzionalità del gioco.
 
 ## 3.1) Model
 In questo modulo sono incluse tutte le classi che rappresentano il modello dei dati
