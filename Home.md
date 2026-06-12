@@ -90,3 +90,7 @@ Per la persistenza dei dati è stato adottato il formato JSON, supportato dall�
 Un vantaggio significativo è la flessibilità nella persistenza dei dati implementata . La struttura utilizzata infatti nei file JSON può infatti essere adattata e implementata anche con altri metodi di archiviazione, come database SQL, rendendo il sistema facilmente scalabile e aggiornabile.
 
 # 6) Strumenti AI
+Intelligenza artificiale è stato un ottimo aiutante in tre fasi principali del progetto:
+1. **Analisi dei requisiti strutturali e della storia**: Grazie a un "confronto delle Idee" con l'AI sono riuscito a definire la trama del gioco e il modo e i requisiti fondamentali del sistema di gioco
+2. Sviluppo dei file FXML: In questa fase ho utilizzato l'AI per capire come poter creare e migliorare sia funzionalmente che esteticamente vari oggetti grafici. Un esempio è la piantina dell'Ospdale dove ho chiesto aito nel sviluppare oggetti utilizzando solo le forme geometriche.
+3. Debug: In questa fase è stata utilizzata per cercare possibili soluzioni dovuti ad errori che non avevo mai visto.   
