@@ -123,7 +123,7 @@ Un vantaggio significativo è la flessibilità della struttura adottata: i file 
 L'intelligenza artificiale è stata un valido supporto in tre fasi principali del progetto:
 1. **Analisi dei requisiti strutturali e della storia**: Grazie a un confronto di idee con l'AI sono riuscito a definire la trama del gioco e i requisiti fondamentali del sistema di gioco.
 2. **Sviluppo dei file FXML**: In questa fase ho utilizzato l'AI per capire come poter creare e migliorare sia funzionalmente che esteticamente vari oggetti grafici. Un esempio è la piantina dell'Ospedale, dove ho chiesto aiuto nello sviluppare oggetti utilizzando solo forme geometriche.
-3. **Debug**: Durante questa fase ho consultato l'intelligenza artificiale per capire come risolvere i problemi di estendibilità e hardcode senza dover stravolger tutto il progetto
+3. **Debug**: Durante questa fase ho consultato l'intelligenza artificiale per capire come risolvere i problemi di estendibilità e hardcode senza dover stravolger tutto il progetto.\
 
 Gli strumenti di intelligenza utilizzati sono:
 1. Warp
